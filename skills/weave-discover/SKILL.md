@@ -35,6 +35,9 @@ each one impossible:
 1. The prototype: a `.html` file, a directory of pages, or a URL (multi-page site).
 2. Optional: seed/mock JSON (`*seed*.json`), a PRD, screenshots.
 3. The target clone dir — the KB is committed at `<clone>/weave/discovery/`.
+   Create it with `weaver init <clone-dir>` **before** writing the KB: the
+   starter clone needs an empty directory, so a KB written into a bare dir
+   first would block it.
 
 ## Output layout — `weave/discovery/`
 

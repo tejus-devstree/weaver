@@ -15,15 +15,33 @@ you can express in `.weave` instead — change the `.weave` and re-apply.**
 
 ## Prerequisites (check first, once)
 
-1. A clone of the **nest-crud-starter** template with Weaver's features
-   (branch that carries `src/common/integrations/` and the `src/generated/`
-   split). If the current directory is not such a clone, ask the user to clone
-   it, or clone it yourself if given the URL. Do NOT scaffold NestJS by hand.
-2. The **weaver** CLI available (the `weaver/` toolkit in the backend-maker
-   repo). Invoke it with `pnpm --dir <weaver-dir> weaver <cmd>` or `tsx`.
-3. `pnpm install` has run in the target clone.
+1. The **weaver** CLI available (the `weaver/` toolkit repo). Invoke it with
+   `pnpm --dir <weaver-dir> weaver <cmd>` or `tsx`.
+2. A **nest-crud-starter** clone to build into — **weaver fetches it for you**.
+   Do NOT clone it by hand and do NOT scaffold NestJS by hand:
 
-Never ship template code inside this skill — pull the starter separately.
+   ```
+   pnpm --dir <weaver-dir> weaver init <clone-dir>     # clone + pnpm install
+   ```
+
+   `apply` does the same automatically when `<clone-dir>` is missing or empty,
+   so `weaver apply weave/project.weave <clone-dir>` is enough on a fresh build.
+   Run `init` explicitly first whenever something writes into `<clone-dir>`
+   before the apply — a `weave/discovery/` KB, a `weave/project.weave` — since
+   the clone needs the directory empty.
+   Either way the template's remote is named `starter`, so a project picks up
+   later generator fixes with `git pull starter <ref>`.
+
+   The starter branch weaver clones must carry Weaver's features
+   (`src/common/integrations/` and the `src/generated/` split); that is the
+   CLI's default ref. Override it with `--ref` / `--repo` or
+   `WEAVER_STARTER_REF` / `WEAVER_STARTER_REPO`. If the clone fails, the CLI
+   names the repo and ref it tried — read it, don't guess another branch.
+
+   If `<clone-dir>` already exists, is non-empty and is not a starter checkout,
+   `apply` refuses rather than generating into someone else's project.
+
+Never ship template code inside this skill — weaver pulls the starter.
 
 ## The pipeline
 
@@ -258,8 +276,11 @@ left (missing column, unmodeled rule) pending the user's input.
   backend-maker repo (full DSL and design history). Note: the Studio/mailbox
   review UI it describes was removed — schema review is now step 3, and
   regeneration is destructive on `src/generated/**` (not the older drift model).
-- Weaver CLI commands: `weaver parse <file>` (AST JSON), `weaver dbml <file>`
-  (DBML), `weaver apply <file> <targetDir>` (full generation),
+- Weaver CLI commands: `weaver init [dir]` (clone the starter into `dir`, rename
+  its remote to `starter`, `pnpm install`; `--ref`/`--repo`/`--no-install`),
+  `weaver parse <file>` (AST JSON), `weaver dbml <file>`
+  (DBML), `weaver apply <file> <targetDir>` (full generation; auto-inits an
+  empty or missing `targetDir`),
   `weaver push <cloneDir>` (upload `weave/**` to prompt-studio — needs
   `STUDIO_URL`/`STUDIO_TOKEN`/`STUDIO_PROJECT` in env or a linked
   `.prompt-studio.json`; `apply` runs it for you when they resolve).
