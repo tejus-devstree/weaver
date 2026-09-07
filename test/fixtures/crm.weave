@@ -1,0 +1,26 @@
+project crm {
+  db postgres
+}
+
+enum DealStage { lead, qualified, won, lost }
+
+table User {
+  name    string   required
+  email   string   unique required
+  role    enum:sales,admin   default=sales
+}
+
+table Contact {
+  name    string   required
+  email   string   unique
+  phone   string?
+  owner   -> User
+}
+
+table Deal {
+  title   string   required
+  amount  decimal  default=0
+  stage   DealStage   default=lead
+  contact -> Contact
+  owner   -> User
+}

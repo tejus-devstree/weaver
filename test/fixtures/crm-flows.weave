@@ -1,0 +1,30 @@
+project crm {
+  db postgres
+}
+
+table User {
+  name    string   required
+  email   string   unique required
+}
+
+table Deal {
+  title   string   required
+  amount  decimal  default=0
+  owner   -> User
+}
+
+flow CreateDeal {
+  on POST /deals/create
+  guard role:sales
+  input { title:string!, amount:decimal, ownerId:uuid }
+  validate owner exists
+  create Deal from input
+  notify Deal.owner "new deal assigned"
+  return Deal
+}
+
+flow ArchiveDeal {
+  input { id:uuid }
+  find Deal
+  update Deal
+}

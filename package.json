@@ -1,0 +1,18 @@
+{
+  "name": "weaver",
+  "private": true,
+  "type": "module",
+  "bin": { "weaver": "src/cli.ts" },
+  "scripts": {
+    "build:grammar": "peggy --format es -o src/grammar.js src/grammar.peggy",
+    "test": "vitest run",
+    "weaver": "tsx src/cli.ts"
+  },
+  "dependencies": { "peggy": "^4.0.0" },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^24.0.0"
+  }
+}

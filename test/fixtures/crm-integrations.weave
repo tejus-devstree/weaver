@@ -1,0 +1,14 @@
+project crm {
+  db postgres
+}
+
+table User {
+  name    string   required
+  email   string   unique required
+}
+
+integrations {
+  email    provider=sendgrid
+  sms      provider=twilio
+  storage  provider=s3
+}
