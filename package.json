@@ -2,13 +2,18 @@
   "name": "weaver",
   "private": true,
   "type": "module",
-  "bin": { "weaver": "src/cli.ts" },
+  "bin": {
+    "weaver": "src/cli.ts"
+  },
   "scripts": {
     "build:grammar": "peggy --format es -o src/grammar.js src/grammar.peggy",
     "test": "vitest run",
-    "weaver": "tsx src/cli.ts"
+    "weaver": "tsx src/cli.ts",
+    "skills:install": "mkdir -p \"$HOME/.claude/skills\" && for d in skills/*/; do ln -sfn \"$PWD/${d%/}\" \"$HOME/.claude/skills/$(basename \"$d\")\"; done && ls -l \"$HOME/.claude/skills\""
   },
-  "dependencies": { "peggy": "^4.0.0" },
+  "dependencies": {
+    "peggy": "^4.0.0"
+  },
   "devDependencies": {
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",

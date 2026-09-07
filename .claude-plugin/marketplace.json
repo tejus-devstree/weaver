@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "weaver",
+  "description": "Weaver for Claude Code — one .weave file is the source of truth for a NestJS backend.",
+  "owner": {
+    "name": "tejus-devstree",
+    "url": "https://github.com/tejus-devstree"
+  },
+  "plugins": [
+    {
+      "name": "weaver",
+      "description": "The four weaver skills: weave-discover, weave-decide, weave-author, weaver.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

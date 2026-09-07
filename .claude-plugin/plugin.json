@@ -1,0 +1,21 @@
+{
+  "name": "weaver",
+  "displayName": "Weaver",
+  "version": "0.1.0",
+  "description": "Skills that build a CRUD-shaped NestJS backend from one .weave file: discover a prototype, gate the decisions, author the .weave, generate the deterministic part, then AI-fill the flows.",
+  "keywords": [
+    "weaver",
+    "weave",
+    "nestjs",
+    "codegen",
+    "backend",
+    "crud"
+  ],
+  "homepage": "https://github.com/tejus-devstree/weaver",
+  "repository": "https://github.com/tejus-devstree/weaver",
+  "license": "MIT",
+  "author": {
+    "name": "tejus-devstree",
+    "url": "https://github.com/tejus-devstree"
+  }
+}
