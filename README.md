@@ -45,8 +45,7 @@ pnpm weaver parse test/fixtures/crm.weave
 pnpm weaver dbml  test/fixtures/crm.weave
 
 pnpm weaver init ./my-backend                        # clone + install
-pnpm weaver init ./my-backend --ref dev --no-install # another ref, no install
-                                                     # (dev predates Weaver — clone check only)
+pnpm weaver init ./my-backend --ref dev --no-install # another ref, skip the install
 
 pnpm weaver apply ./my-backend/weave/project.weave ./my-backend
 pnpm weaver push  ./my-backend
@@ -78,7 +77,8 @@ Defaults, overridable per run or by environment:
 
 The default ref is the starter branch that carries Weaver's features —
 `src/common/integrations/` and the `src/generated/` split. The starter's `dev`
-branch predates both, so it is not a usable target for `apply`.
+branch currently points at the same commit, so either ref works; `weaver-integrations`
+is the one that is guaranteed to carry them.
 
 If a clone fails, Weaver says which repo and ref it tried, that the ref may not
 exist on that remote, and how to override it. It never silently falls back to
