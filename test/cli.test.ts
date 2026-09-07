@@ -4,12 +4,17 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-// A table-less project so `apply` does no codegen and needs no starter repo —
-// this is about what happens after the apply, not about the apply.
+// A table-less project so `apply` runs no codegen — this is about what happens
+// after the apply, not about the apply. The dir carries just enough of a starter
+// package.json to satisfy apply's `isStarter` check so nothing gets cloned.
 describe('weaver apply auto-push', () => {
   it('warns and still exits 0 when the studio push fails', () => {
     const dir = mkdtempSync(join(tmpdir(), 'weaver-cli-'));
     writeFileSync(join(dir, 'tiny.weave'), 'project tiny {\n  db postgres\n}\n');
+    writeFileSync(
+      join(dir, 'package.json'),
+      JSON.stringify({ name: 'nest-crud-starter', scripts: { 'add:service': 'true' } }),
+    );
 
     const run = spawnSync(
       'node_modules/.bin/tsx',
